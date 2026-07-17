@@ -1,0 +1,16 @@
+# Render 一键部署配置（Blueprint）
+# 用法：在 Render 新建 Blueprint，连接本仓库，确认即可自动部署。
+services:
+  - type: web
+    name: study-expense-app
+    runtime: node
+    plan: free
+    region: oregon      # 可选：singapore / frankfurt 等，离你近的即可
+    branch: main        # 若你的默认分支是 master，请改成 master
+    # 零依赖，无需构建；PORT 由 Render 自动注入
+    buildCommand: "echo skip-build"
+    startCommand: "node server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

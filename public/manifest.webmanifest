@@ -1,0 +1,14 @@
+{
+  "name": "海外留学费用管家",
+  "short_name": "留学费用管家",
+  "description": "海外留学家庭双币记账、预算管控与家庭共享",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fb",
+  "theme_color": "#2f6df6",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

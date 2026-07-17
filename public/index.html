@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f6df6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="留学费用管家" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>留学费用管家</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- PIN 锁屏 -->
+  <div id="lock-screen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="lock-logo">💰</div>
+      <h2>留学费用管家</h2>
+      <p id="lock-tip" class="lock-tip">请输入密码进入</p>
+      <div class="pin-dots" id="pin-dots"><span></span><span></span><span></span><span></span></div>
+      <div class="pin-pad" id="pin-pad"></div>
+      <button class="link-btn" id="pin-reset">忘记密码？重置本地数据</button>
+    </div>
+  </div>
+
+  <!-- 初始化：创建/加入家庭 -->
+  <div id="setup-screen" class="setup-screen hidden">
+    <div class="setup-card">
+      <div class="lock-logo">🌍</div>
+      <h2>海外留学费用管家</h2>
+      <p class="muted">轻量记账 · 双币换算 · 家庭共享</p>
+      <div class="sync-setup" id="sync-setup">
+        <label>同步服务地址（家庭账本存放处）</label>
+        <input id="setup-backend" class="inp" placeholder="由家长提供的后端 HTTPS 地址" />
+        <div class="muted small" id="setup-backend-hint">若你在本机自托管（同一网址即服务），可留空。</div>
+      </div>
+      <div class="seg" id="setup-seg">
+        <button class="seg-btn active" data-mode="create">创建家庭</button>
+        <button class="seg-btn" data-mode="join">加入家庭</button>
+      </div>
+      <div id="setup-create" class="setup-form">
+        <input id="create-family-name" class="inp" placeholder="家庭名称，如：张家留学账本" />
+        <input id="create-member-name" class="inp" placeholder="你的称呼，如：爸爸" />
+        <div class="role-row">
+          <span>我的角色</span>
+          <select id="create-role" class="inp">
+            <option value="parent">父母</option>
+            <option value="child">孩子</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="btn-create">创建并进入</button>
+      </div>
+      <div id="setup-join" class="setup-form hidden">
+        <input id="join-code" class="inp" placeholder="家庭邀请码（家人分享的6位）" style="text-transform:uppercase" />
+        <input id="join-member-name" class="inp" placeholder="你的称呼，如：孩子" />
+        <div class="role-row">
+          <span>我的角色</span>
+          <select id="join-role" class="inp">
+            <option value="child">孩子</option>
+            <option value="parent">父母</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="btn-join">加入家庭</button>
+      </div>
+      <p class="muted small">创建后可把邀请码/链接发给家人，父母与孩子实时共享同一本账。</p>
+    </div>
+  </div>
+
+  <!-- 主应用 -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-title">首页</div>
+      <button class="icon-btn" id="btn-share" title="分享给家人">🔗</button>
+    </header>
+    <main id="view" class="view"></main>
+    <nav class="tabbar">
+      <button class="tab active" data-view="home"><span>🏠</span><label>首页</label></button>
+      <button class="tab" data-view="add"><span>➕</span><label>记账</label></button>
+      <button class="tab" data-view="records"><span>📋</span><label>明细</label></button>
+      <button class="tab" data-view="budget"><span>📊</span><label>预算</label></button>
+      <button class="tab" data-view="mine"><span>👤</span><label>我的</label></button>
+    </nav>
+  </div>
+
+  <!-- 通用弹层 -->
+  <div id="modal" class="modal hidden"><div class="modal-box" id="modal-box"></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="sync-banner" class="sync-banner hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

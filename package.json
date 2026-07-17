@@ -1,0 +1,13 @@
+{
+  "name": "study-expense-app",
+  "version": "1.0.0",
+  "description": "海外留学费用管家 - 零依赖 PWA (支持 iOS/Android 安装与家庭数据共享)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {}
+}
